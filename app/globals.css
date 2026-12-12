@@ -57,6 +57,7 @@ textarea {
 button {
   padding: 8px 16px;
   border: none;
+  display: block;
   border-radius: 6px;
   background: #2563eb;
   color: #fff;
@@ -102,4 +103,13 @@ button:disabled {
   display: grid;
   grid-template-columns: 180px 1fr auto;
   gap: 8px;
+}
+
+.checkbox-text{
+    display: inline-block;
+}
+
+.checkbox-text input{
+    display: inline-block;
+    width: auto;
 }
