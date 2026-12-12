@@ -3,7 +3,7 @@
  * Тесты: lib/sse.test.ts.
  */
 export function formatSse(_payload: unknown): string {
-  return '';
+  return `data: ${JSON.stringify(_payload)}`+`\n\n`;
 }
 
 export const SSE_HEADERS = {

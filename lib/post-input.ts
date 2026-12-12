@@ -1,4 +1,4 @@
-import type { PostInputType } from './schema';
+import { PostInput, type PostInputType } from './schema';
 
 export type ParseResult =
   | { ok: true; value: PostInputType }
@@ -10,5 +10,9 @@ export type ParseResult =
  * Тесты: lib/post-input.test.ts.
  */
 export function parsePost(_raw: unknown): ParseResult {
-  return { ok: false, error: 'not implemented' };
+  const parsed = PostInput.safeParse(_raw)
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "invalid request" }
+  }
+  return { ok: true, value: parsed.data };
 }
