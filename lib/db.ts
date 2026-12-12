@@ -8,13 +8,15 @@ export const pool = new pg.Pool({ connectionString });
 let ready: Promise<void> | null = null;
 
 async function init(): Promise<void> {
+  // Идемпотентная инициализация схемы: выполняется при первом запросе.
   await pool.query(`
     CREATE TABLE IF NOT EXISTS posts (
       id         TEXT PRIMARY KEY,
       title      TEXT NOT NULL,
       body       TEXT NOT NULL,
       author     TEXT NOT NULL,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      is_draft   BOOLEAN NOT NULL DEFAULT false
     );
     CREATE TABLE IF NOT EXISTS messages (
       id         TEXT PRIMARY KEY,
@@ -22,6 +24,10 @@ async function init(): Promise<void> {
       text       TEXT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
+  `);
+
+  await pool.query(`
+    ALTER TABLE posts ADD COLUMN IF NOT EXISTS is_draft BOOLEAN DEFAULT false;
   `);
 }
 

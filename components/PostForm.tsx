@@ -3,13 +3,14 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-const empty = { title: '', body: '', author: '' };
+const empty = { title: '', body: '', author: '', draft: false };
 
 export function PostForm() {
   const router = useRouter();
   const [form, setForm] = useState(empty);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [draft, setDraft] = useState(false);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -54,6 +55,10 @@ export function PostForm() {
         value={form.author}
         onChange={(e) => setForm({ ...form, author: e.target.value })}
       />
+      <label className='checkbox-text'>
+        <input type="checkbox" checked={draft} onChange={e => setDraft(e.target.checked)} />
+        черновик
+      </label>
       <button type="submit" disabled={busy}>
         {busy ? 'Отправка…' : 'Опубликовать'}
       </button>

@@ -8,7 +8,7 @@ const MESSAGE_COLUMNS = 'id, author, text, created_at';
 export async function listPosts(): Promise<Post[]> {
   await ensureDb();
   const { rows } = await pool.query(
-    `SELECT ${POST_COLUMNS} FROM posts ORDER BY created_at DESC`
+    `SELECT ${POST_COLUMNS} FROM posts WHERE is_draft = false ORDER BY created_at DESC`
   );
   return rows as Post[];
 }
